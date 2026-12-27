@@ -14708,15 +14708,15 @@ ${typeof buildMonthlyScoreSummaryHTML === 'function' ? buildMonthlyScoreSummaryH
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Embedded School Firebase Config (thommamongkol-school27) for instant cross-device sync on GitHub Pages
-    const firebaseConfig = {
-  apiKey: "AIzaSyBCMI5J1_l8OgG9ic3l2X0PPkmSdvJ2vCI",
-  authDomain: "thommamongkol-school27-b-ad8e2.firebaseapp.com",
-  projectId: "thommamongkol-school27-b-ad8e2",
-  storageBucket: "thommamongkol-school27-b-ad8e2.firebasestorage.app",
-  messagingSenderId: "649816829780",
-  appId: "1:649816829780:web:546fe8cf30f15476af62c1"
-};
+    // Embedded School Firebase Config (thommamongkol-school27-b-ad8e2)
+    const EMBEDDED_SCHOOL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBCMI5J1_l8OgG9ic3l2X0PPkmSdvJ2vCI",
+      authDomain: "thommamongkol-school27-b-ad8e2.firebaseapp.com",
+      projectId: "thommamongkol-school27-b-ad8e2",
+      storageBucket: "thommamongkol-school27-b-ad8e2.firebasestorage.app",
+      messagingSenderId: "649816829780",
+      appId: "1:649816829780:web:546fe8cf30f15476af62c1"
+    };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'moeys-emis-thommamongkol-school27';
     let db = null;
@@ -14767,7 +14767,6 @@ ${typeof buildMonthlyScoreSummaryHTML === 'function' ? buildMonthlyScoreSummaryH
       const roomId = sanitizeSchoolRoomId(schoolCode);
       const schoolDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'school_emis_rooms', roomId);
 
-      // Immediately fetch latest cloud document on open/switch so mobile & desktop match 100%
       try {
         const initialSnap = await getDoc(schoolDocRef);
         setCloudStatusBanner(true, `បានតភ្ជាប់ Cloud ពិតប្រាកដ (កូដសាលា៖ ${schoolCode} • Sync គ្រប់ឧបករណ៍)`);
@@ -14869,6 +14868,7 @@ ${typeof buildMonthlyScoreSummaryHTML === 'function' ? buildMonthlyScoreSummaryH
     if (document.readyState === 'complete') {
       window.__initFirebaseCloudSync();
     }
+  </script>
 
   </script>
 </body>
