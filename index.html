@@ -452,7 +452,7 @@
         width: auto !important;
         min-width: 0 !important;
       }
-    }
+      }
     }
 
     /* Custom Scrollbar */
@@ -1946,17 +1946,42 @@
         classes: JSON.parse(JSON.stringify(state.classes || {}))
       };
     }
-
-    function saveCurrentStateToAllPeriodStores() {
+function saveCurrentStateToAllPeriodStores() {
       ensurePeriodStores();
-      const payload = createSnapshotPayloadFromCurrentState();
-      if (state.activeDateISO) {
-        state.dateSnapshots[state.activeDateISO] = JSON.parse(JSON.stringify(payload));
-      }
-      state.monthSnapshots[getCurrentMonthKey()] = JSON.parse(JSON.stringify(payload));
-      state.yearSnapshots[getCurrentYearKey()] = JSON.parse(JSON.stringify(payload));
-    }
+      const lightClasses = {};
+      Object.keys(state.classes || {}).forEach(cid => {
+        const c = state.classes[cid];
+        if (!c) return;
+        lightClasses[cid] = {
+          id: c.id,
+          className: c.className,
+          students: (c.students || []).map(s => ({ ...s, photo: '' })),
+          monthlyScores: c.monthlyScores,
+          monthlyAbsence: c.monthlyAbsence,
+          semesterScores: c.semesterScores
+        };
+      });
 
+      const litePayload = {
+        savedAt: new Date().toLocaleString('km-KH'),
+        activeDateISO: state.activeDateISO,
+        activeMonth: state.activeMonth,
+        academicYearStart: Number(state.academicYearStart) || 2026,
+        classes: lightClasses
+      };
+
+      if (state.activeDateISO) {
+        state.dateSnapshots[state.activeDateISO] = litePayload;
+      }
+      const allDates = Object.keys(state.dateSnapshots).sort();
+      while (allDates.length > 5) {
+        const oldest = allDates.shift();
+        delete state.dateSnapshots[oldest];
+      }
+
+      state.monthSnapshots[getCurrentMonthKey()] = litePayload;
+      state.yearSnapshots[getCurrentYearKey()] = litePayload;
+    }
     function saveCurrentStateToDateSnapshot(isoDate) {
       if (!isoDate) return;
       ensurePeriodStores();
@@ -14868,7 +14893,8 @@ ${typeof buildMonthlyScoreSummaryHTML === 'function' ? buildMonthlyScoreSummaryH
     if (document.readyState === 'complete') {
       window.__initFirebaseCloudSync();
     }
- 
+
+
   </script>
 </body>
 </html>
